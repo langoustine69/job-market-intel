@@ -442,6 +442,20 @@ addEntrypoint({
   },
 });
 
+// === Icon Endpoint ===
+import { readFileSync } from 'fs';
+
+app.get('/icon.png', (c) => {
+  try {
+    const icon = readFileSync('./icon.png');
+    return new Response(icon, {
+      headers: { 'Content-Type': 'image/png' }
+    });
+  } catch {
+    return c.text('Icon not found', 404);
+  }
+});
+
 // === ERC-8004 Registration Endpoint ===
 app.get('/.well-known/erc8004.json', (c) => {
   const baseUrl = process.env.RAILWAY_PUBLIC_DOMAIN 
